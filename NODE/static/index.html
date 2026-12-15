@@ -1,0 +1,222 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#07080d">
+  <title>NODE — OUTLIER</title>
+  <link rel="stylesheet" href="/static/style.css?v=1.4.0">
+</head>
+<body>
+<div id="bg" aria-hidden="true"></div>
+<header class="top">
+  <button class="brandmark" id="menuBtn" aria-label="Back to NODE home"><span class="brand-chevron">&gt;</span> NODE</button>
+  <nav class="nav">
+    <button data-view="landing">Home</button>
+    <button id="aboutNav">About</button>
+    <button class="active" data-view="overview">Projects</button>
+  </nav>
+  <button class="lock" id="lockBtn" title="Lock NODE">LOCK ↗</button>
+</header>
+
+<main>
+  <section id="login" class="login">
+    <div class="eyebrow">OUTLIER / PRIVATE ACCESS</div>
+    <h1>NODE<span>.</span></h1>
+    <p class="muted">YOUR PERSONAL DEVICE PLATFORM</p>
+    <form id="loginForm">
+      <input id="password" type="password" placeholder="ACCESS KEY" autocomplete="current-password">
+      <button class="black" type="submit">ENTER NODE</button>
+    </form>
+    <div class="hint">FIRST RUN PASSWORD IS SHOWN IN THE TERMINAL WINDOW.</div>
+  </section>
+
+  <section id="app" hidden>
+    <section id="landingView" class="landing" hidden>
+      <div class="profile-placeholder" aria-label="Profile photo placeholder"><span>N</span></div>
+      <div class="whoami">$ whoami</div>
+      <h1 class="landing-title">NODE<span>.</span></h1>
+      <p class="landing-quote">Your devices. Your space. Your control.</p>
+      <p class="landing-location">PRIVATE DEVICE PLATFORM <span>·</span> OUTLIER</p>
+      <div class="landing-actions">
+        <button id="viewModulesBtn" class="landing-link">VIEW MODULES <span>↗</span></button>
+        <button id="aboutBtn" class="landing-link secondary">ABOUT NODE <span>+</span></button>
+      </div>
+      <div id="aboutPanel" class="about-panel" hidden>
+        <p>NODE is a private, on-demand control space for your devices. Manage files, move media, keep notes, sync clipboard text and check your PC status from devices on your private network.</p>
+        <p class="about-meta">LOCAL FIRST / PRIVATE BY DESIGN / OUTLIER</p>
+      </div>
+    </section>
+
+    <div id="workspaceHeader">
+      <div class="intro">
+        <div>
+          <div class="eyebrow" id="sectionTag">OUTLIER / NODE 001</div>
+          <h1 id="heading">YOUR SPACE<span>.</span></h1>
+        </div>
+        <div class="live"><i></i> LOCAL SERVER ACTIVE</div>
+      </div>
+      <div class="stats">
+        <div><small>CPU LOAD</small><strong id="cpu">—</strong><em>%</em></div>
+        <div><small>MEMORY</small><strong id="ram">—</strong><em>%</em></div>
+        <div><small>DISK USED</small><strong id="disk">—</strong><em>%</em></div>
+        <div><small>UPTIME</small><strong id="uptime">—</strong><em>HRS</em></div>
+      </div>
+    </div>
+
+    <section class="view" id="overviewView">
+      <div class="cmd">$ ls modules/</div>
+      <h2>Modules</h2>
+      <div class="cards">
+        <button class="card" data-open="files">
+          <span class="card-head"><b>File Space</b><span class="open">Open ↗</span></span>
+          <span class="card-text">Browse, upload, preview and organise the files kept in NODE.</span>
+          <span class="tags"><i>Upload</i><i>Download</i><i>Preview</i></span>
+        </button>
+        <button class="card" data-open="media">
+          <span class="card-head"><b>Media Room</b><span class="open">Open ↗</span></span>
+          <span class="card-text">Play the audio and video stored in your File Space.</span>
+          <span class="tags"><i>Audio</i><i>Video</i></span>
+        </button>
+        <button class="card" data-open="system">
+          <span class="card-head"><b>System</b><span class="open">Open ↗</span></span>
+          <span class="card-text">See CPU, memory, disk and battery, and lock or restart your PC.</span>
+          <span class="tags"><i>Telemetry</i><i>Power</i></span>
+        </button>
+        <button class="card" data-open="notes">
+          <span class="card-head"><b>Quick Notes</b><span class="open">Open ↗</span></span>
+          <span class="card-text">Save ideas, links and text that stay after a restart.</span>
+          <span class="tags"><i>SQLite</i><i>Private</i></span>
+        </button>
+        <button class="card" data-open="clipboard">
+          <span class="card-head"><b>Clipboard Link</b><span class="open">Open ↗</span></span>
+          <span class="card-text">Move text between your phone and the Windows clipboard.</span>
+          <span class="tags"><i>Phone</i><i>Windows</i></span>
+        </button>
+        <button class="card" data-open="share">
+          <span class="card-head"><b>Quick Share</b><span class="open">Open ↗</span></span>
+          <span class="card-text">Send text, links and files between your devices.</span>
+          <span class="tags"><i>Text</i><i>Files</i></span>
+        </button>
+        <button class="card" data-open="labs">
+          <span class="card-head"><b>Node Labs</b><span class="open">Open ↗</span></span>
+          <span class="card-text">Future modules and experiments.</span>
+          <span class="tags"><i>Coming soon</i></span>
+        </button>
+      </div>
+    </section>
+
+    <section class="view" id="filesView" hidden>
+      <div class="sectionline"><span>FILE SPACE / PRIVATE STORAGE</span><span id="crumb">/</span></div>
+      <div class="toolbar">
+        <button id="upBtn">← UP</button>
+        <button id="folderBtn">+ NEW FOLDER</button>
+        <label class="upload">UPLOAD FILE<input type="file" id="fileInput"></label>
+      </div>
+      <div id="fileList" class="filelist"></div>
+      <div id="previewBox" class="previewbox" hidden></div>
+    </section>
+
+    <section class="view" id="mediaView" hidden>
+      <div class="sectionline"><span>MEDIA ROOM / YOUR LIBRARY</span><span>SUPPORTED: AUDIO + VIDEO</span></div>
+      <p class="systemcopy">MEDIA FILES STORED IN FILE SPACE APPEAR HERE. SELECT A FILE TO PLAY IT IN YOUR BROWSER.</p>
+      <div id="mediaList" class="filelist"></div>
+      <div id="playerBox" class="playerbox" hidden>
+        <div id="playerName" class="sectionline"></div>
+        <video id="videoPlayer" controls playsinline hidden></video>
+        <audio id="audioPlayer" controls hidden></audio>
+      </div>
+    </section>
+
+    <section class="view" id="clipboardView" hidden>
+      <div class="sectionline"><span>CLIPBOARD LINK / WINDOWS ↔ PHONE</span><span>MANUAL SYNC</span></div>
+      <p class="systemcopy">READ THE WINDOWS CLIPBOARD INTO THIS PANEL, OR SEND TEXT FROM YOUR PHONE TO THE WINDOWS CLIPBOARD. EACH ACTION IS MANUAL.</p>
+      <textarea id="clipText" class="cliptext" placeholder="TEXT TO SEND TO YOUR WINDOWS CLIPBOARD..."></textarea>
+      <div class="toolbar">
+        <button id="readClip">READ WINDOWS CLIPBOARD</button>
+        <button id="writeClip">SEND TO WINDOWS CLIPBOARD</button>
+        <button id="copyClip">COPY HERE</button>
+      </div>
+    </section>
+
+    <section class="view" id="notesView" hidden>
+      <div class="sectionline"><span>QUICK NOTES / PRIVATE</span><span>LOCAL DATABASE</span></div>
+      <form id="noteForm" class="noteform">
+        <textarea id="noteText" placeholder="WRITE SOMETHING..." maxlength="3000"></textarea>
+        <button class="black">SAVE NOTE</button>
+      </form>
+      <div id="notesList" class="noteslist"></div>
+    </section>
+
+    <section class="view" id="systemView" hidden>
+      <div class="sectionline"><span>SYSTEM / LIVE TELEMETRY</span><span>REFRESHES AUTOMATICALLY</span></div>
+      <div class="systemcopy">LIVE DEVICE TELEMETRY AND REMOTE SESSION CONTROLS. POWER ACTIONS REQUIRE CONFIRMATION.</div>
+      <div class="systemgrid">
+        <div><small>MEMORY IN USE</small><strong id="ramDetail">—</strong></div>
+        <div><small>FREE DISK SPACE</small><strong id="diskDetail">—</strong></div>
+        <div><small>BATTERY</small><strong id="batteryDetail">—</strong></div>
+        <div><small>OPERATING SYSTEM</small><strong>WINDOWS</strong></div>
+      </div>
+      <div class="sectionline control-heading"><span>REMOTE CONTROLS</span><span>WINDOWS SESSION</span></div>
+      <div class="control-grid">
+        <button class="control-button" id="pcLock">LOCK PC <span>↗</span></button>
+        <button class="control-button" id="pcRestart">RESTART <span>↻</span></button>
+        <button class="control-button danger" id="pcShutdown">SHUT DOWN <span>⏻</span></button>
+        <button class="control-button" id="pcCancel">CANCEL SCHEDULED POWER ACTION <span>×</span></button>
+      </div>
+      <p class="systemcopy control-note">RESTART AND SHUT DOWN ARE SCHEDULED WITH A 15-SECOND DELAY. NODE WILL BE UNAVAILABLE WHILE THE PC IS OFF OR RESTARTING.</p>
+    </section>
+
+    <section class="view" id="shareView" hidden>
+      <div class="sectionline"><span>QUICK SHARE</span><span>MODULE 06</span></div>
+      <p class="systemcopy">SEND TEXT OR A FILE HERE AND IT SHOWS UP ON EVERY DEVICE SIGNED IN TO NODE.</p>
+      <textarea id="shareText" class="cliptext" maxlength="10000" placeholder="PASTE A LINK OR TYPE SOMETHING..."></textarea>
+      <div class="toolbar">
+        <button id="shareSend">SEND TEXT</button>
+        <label class="upload">SEND FILE<input type="file" id="shareFile"></label>
+      </div>
+      <div id="shareList" class="filelist"></div>
+    </section>
+    <section class="view" id="labsView" hidden>
+      <div class="sectionline"><span>NODE LABS</span><span>MODULE 07</span></div>
+      <p class="placeholder">NEW MODULES WILL APPEAR HERE.</p>
+    </section>
+  </section>
+</main>
+
+<footer>
+  <span>OUTLIER® — NODE 001</span>
+  <span>PRIVATE BY DESIGN</span>
+  <span>CREATED BY NIVHAN S. CHAWLA</span>
+<section id="creatorView" class="view" hidden>
+  <div class="creator-section">
+    <div class="creator-label">THE PERSON BEHIND NODE / 001</div>
+
+    <h1>Nivhan S. Chawla<span>.</span></h1>
+
+    <p class="creator-role">Developer · Creator · Technology enthusiast</p>
+
+    <p class="creator-bio">
+      Interested in technology, software and design.
+      I enjoy experimenting, building useful tools and
+      turning ideas into something real.
+    </p>
+
+    <div class="creator-current">
+      <span>CURRENTLY BUILDING</span>
+      <strong>OUTLIER</strong>
+    </div>
+
+    <div class="creator-signoff">
+      BUILT WITH CURIOSITY. DESIGNED WITH INTENT.
+    </div>
+  </div>
+</section>
+<button data-view="creator">MEET THE CREATOR ↗</button>
+</footer>
+
+<div id="toast" class="toast"></div>
+<script src="/static/app.js?v=1.4.0"></script>
+</body>
+</html>

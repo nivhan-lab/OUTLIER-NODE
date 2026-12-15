@@ -1,0 +1,8 @@
+netwatch_config.json
+netwatch.db
+*.db
+*.bak
+__pycache__/
+*.pyc
+.venv/
+venv/
